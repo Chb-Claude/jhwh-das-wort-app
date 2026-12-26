@@ -6,6 +6,7 @@
 - `src/notizen.js`: speichert Notizen und Markierungen in der App, mit Sicherung und Wiederherstellung.
 - `src/tagesverse.txt`: Auswahl für den Vers des Tages, eine Stelle pro Zeile. Widget und Erinnerung nutzen dieselbe Liste.
 - `ios/App/TagesversWidget`: das Widget.
+- `design/app-icon.svg`: Vorlage des App-Icons.
 - Testbau: läuft bei jedem Hochladen unter «Actions», mit Bildern vom Simulator.
 
 Bibeltext: Schlachter 1951, © 1951 Genfer Bibelgesellschaft, CC BY 4.0, Quelle eBible.org.

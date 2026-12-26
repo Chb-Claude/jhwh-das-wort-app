@@ -35,6 +35,9 @@ h = h.replace(/const ABOUT_TEXT = '[^']*';/, "const ABOUT_TEXT = 'Markierungen u
 once('<p>${esc(ABOUT_TEXT)}</p></div>', '<p>${esc(ABOUT_TEXT)}</p><div class="btns"><button class="primary" data-app="sichern">Notizen sichern</button><button class="secondary" data-app="wiederherstellen">Sicherung einlesen</button></div></div>', 'Karte Speicherung');
 once('<div class="card"><h3>Speicherung</h3>', '<div class="card"><h3>Notizen und Markierungen</h3>', 'Titel Speicherung');
 
+const QUELLEN = `<div class="card"><h3>Quellen und Lizenzen</h3><p><strong>Bibeltext:</strong> Schlachter 1951, © 1951 Genfer Bibelgesellschaft, CC BY 4.0, über eBible.org. Markierungen der Verszählung wurden entfernt. Beim Vers des Tages fehlen Psalmüberschriften und Satzzeichen am Versende.</p><p><strong>Gelände der Reisekarten:</strong> GEBCO Compilation Group (2026), GEBCO 2026 Grid, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa. Verkleinert und überhöht dargestellt.</p><p><strong>Schriften:</strong> Crimson Pro, Source Sans 3 und Noto Serif Hebrew, SIL Open Font License 1.1.</p><p><strong>Technik:</strong> Capacitor, MIT-Lizenz.</p></div>`;
+once('  $(\'#dataView\').innerHTML = h;', '  h += ' + JSON.stringify(QUELLEN).replace(/<\//g, '<\\/') + ';\n  $(\'#dataView\').innerHTML = h;', 'Quellen');
+
 // 3. Notizen in Dateien der App speichern (src/notizen.js)
 once('async function loadNotes(){\n', "async function loadNotes(){\n  if (window.AppNotizen){ NOTES = await window.AppNotizen.laden(() => NOTES); lsSet('notes', NOTES); return; }\n", 'loadNotes');
 once("lsSet('notes', NOTES); pushNote(k);\n}", `lsSet('notes', NOTES); if (window.AppNotizen) window.AppNotizen.geaendert(k, NOTES); else pushNote(k);
