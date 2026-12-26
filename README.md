@@ -3,6 +3,7 @@
 - `src/index.html`: die Web-App. Für eine neue Version diese Datei ersetzen.
 - `src/app.css`: Zusätze nur für die App, z. B. das iPad-Layout.
 - `npm ci && npm run sync`: baut die App-Fassung und gleicht das Xcode-Projekt ab.
+- `src/notizen.js`: speichert Notizen und Markierungen in der App, mit Sicherung und Wiederherstellung.
 - Testbau: läuft bei jedem Hochladen unter «Actions», mit Bildern vom Simulator.
 
 Bibeltext: Schlachter 1951, © 1951 Genfer Bibelgesellschaft, CC BY 4.0, Quelle eBible.org.

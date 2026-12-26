@@ -1,6 +1,7 @@
 // Baut aus src/index.html (unveränderte Web-App) die App-Fassung in www/.
 // Neue Web-Version: src/index.html ersetzen und "npm run build" ausführen.
 import fs from 'node:fs';
+import { buildSync } from 'esbuild';
 let h = fs.readFileSync('src/index.html', 'utf8');
 const once = (a, b, was) => {
   if (h.split(a).length !== 2) throw new Error(`Stelle nicht eindeutig gefunden: ${was}`);
@@ -29,7 +30,16 @@ fs.writeFileSync('www/fonts/fonts.css', css);
 fs.copyFileSync('src/app.css', 'www/app.css');
 
 // 2. Texte, die nur für die Web-Fassung stimmen
-h = h.replace(/const ABOUT_TEXT = '[^']*';/, "const ABOUT_TEXT = 'Markierungen und Notizen bleiben auf diesem Gerät.';");
-if (!h.includes('bleiben auf diesem Gerät.')) throw new Error('ABOUT_TEXT nicht gefunden');
+h = h.replace(/const ABOUT_TEXT = '[^']*';/, "const ABOUT_TEXT = 'Markierungen und Notizen bleiben auf diesem Gerät. Mit einer Sicherung kannst du sie aufbewahren oder auf ein anderes iPhone oder iPad übertragen.';");
+once('<p>${esc(ABOUT_TEXT)}</p></div>', '<p>${esc(ABOUT_TEXT)}</p><div class="btns"><button class="primary" data-app="sichern">Notizen sichern</button><button class="secondary" data-app="wiederherstellen">Sicherung einlesen</button></div></div>', 'Karte Speicherung');
+once('<div class="card"><h3>Speicherung</h3>', '<div class="card"><h3>Notizen und Markierungen</h3>', 'Titel Speicherung');
+
+// 3. Notizen in Dateien der App speichern (src/notizen.js)
+once('async function loadNotes(){\n', "async function loadNotes(){\n  if (window.AppNotizen){ NOTES = await window.AppNotizen.laden(() => NOTES); lsSet('notes', NOTES); return; }\n", 'loadNotes');
+once("lsSet('notes', NOTES); pushNote(k);\n}", `lsSet('notes', NOTES); if (window.AppNotizen) window.AppNotizen.geaendert(k, NOTES); else pushNote(k);
+}
+window.AppBruecke = { holen:() => NOTES, setzen(n){ NOTES = n; lsSet('notes', NOTES); renderChapter(); if (curTab === 'more') renderMore(); }, toast:(m, ms) => toast(m, ms), setNote };`, 'setNote');
+once('<main>', '<script src="app.js"></script>\n<main>', 'main');
+buildSync({ entryPoints: ['src/notizen.js'], outfile: 'www/app.js', bundle: true, minify: true, format: 'iife', target: 'safari15' });
 fs.writeFileSync('www/index.html', h);
 console.log('www/ gebaut:', (h.length / 1e6).toFixed(1), 'MB');
