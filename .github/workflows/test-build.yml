@@ -13,17 +13,22 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run sync
+      - name: Widget prüfen und zeichnen
+        run: test/widget/pruefen.sh
+        env: { TZ: Europe/Zurich }
       - name: Für den Simulator bauen
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
       - name: Notizen im Simulator prüfen
         run: test/simulator.sh
+      - name: Widget in der App enthalten
+        run: ls build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/TagesversWidget.appex/tagesverse.json
       - uses: actions/upload-artifact@v4
         with: { name: bilder, path: bilder }
       - name: Bilder verkleinert ins Protokoll schreiben
         run: |
-          for art in iPhone iPad; do
+          for art in iPhone iPad iPhone-Link iPad-Link WidgetHell WidgetDunkel; do
             sips -Z 1100 -s format jpeg -s formatOptions 60 "bilder/$art.png" --out "$art.jpg" >/dev/null
             base64 -i "$art.jpg" | tr -d '\n' | fold -w 2000 | sed "s/^/BILD-$art:/"; echo
           done

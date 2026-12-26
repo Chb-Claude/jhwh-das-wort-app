@@ -18,3 +18,9 @@ html{-webkit-touch-callout:none}
   main{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Vers des Tages */
+.tagesvers .tv-text{font-family:"Crimson Pro",Georgia,serif;font-size:1.3rem;line-height:1.45;color:var(--ink);margin:.2rem 0 .3rem}
+.tagesvers .tv-ref{font-weight:700;color:var(--at);margin:0 0 .9rem}
+.tv-er{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.tv-er input{font:inherit;font-size:1rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}

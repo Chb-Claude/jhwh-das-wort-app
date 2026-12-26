@@ -24,6 +24,9 @@ for art in iPhone iPad; do
   xcrun simctl launch "$id" $ID; sleep 40
   xcrun simctl io "$id" screenshot "bilder/$art.png"
   if grep -q Selbsttest "$daten/Library/notizen.json" && grep -q Selbsttest "$daten/Library/notizen-kopie.json"; then echo "$art: OK"; else echo "$art: FEHLER"; fehler=1; fi
+  if xcrun simctl spawn "$id" pluginkit -m -p com.apple.widgetkit-extension 2>/dev/null | grep -q jhwhdaswort; then echo "$art Widget: angemeldet"; else echo "$art Widget: nicht gefunden"; fi
+  xcrun simctl openurl "$id" jhwhdaswort://vers/43-3-16 || true; sleep 12
+  xcrun simctl io "$id" screenshot "bilder/$art-Link.png"
   xcrun simctl shutdown "$id"
 done
 exit $fehler

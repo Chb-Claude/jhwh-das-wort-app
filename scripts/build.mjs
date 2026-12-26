@@ -2,6 +2,7 @@
 // Neue Web-Version: src/index.html ersetzen und "npm run build" ausführen.
 import fs from 'node:fs';
 import { buildSync } from 'esbuild';
+import { tagesverse } from './tagesverse.mjs';
 let h = fs.readFileSync('src/index.html', 'utf8');
 const once = (a, b, was) => {
   if (h.split(a).length !== 2) throw new Error(`Stelle nicht eindeutig gefunden: ${was}`);
@@ -38,8 +39,14 @@ once('<div class="card"><h3>Speicherung</h3>', '<div class="card"><h3>Notizen un
 once('async function loadNotes(){\n', "async function loadNotes(){\n  if (window.AppNotizen){ NOTES = await window.AppNotizen.laden(() => NOTES); lsSet('notes', NOTES); return; }\n", 'loadNotes');
 once("lsSet('notes', NOTES); pushNote(k);\n}", `lsSet('notes', NOTES); if (window.AppNotizen) window.AppNotizen.geaendert(k, NOTES); else pushNote(k);
 }
-window.AppBruecke = { holen:() => NOTES, setzen(n){ NOTES = n; lsSet('notes', NOTES); renderChapter(); if (curTab === 'more') renderMore(); }, toast:(m, ms) => toast(m, ms), setNote };`, 'setNote');
+window.AppBruecke = { holen:() => NOTES, setzen(n){ NOTES = n; lsSet('notes', NOTES); renderChapter(); if (curTab === 'more') renderMore(); }, toast:(m, ms) => toast(m, ms), setNote, infoNeu:() => renderData(), oeffnen(b, c, v){ closeSheet(); goTo(b, c, v); } };`, 'setNote');
+
+// 4. Vers des Tages, Erinnerung, Teilen (src/tagesvers.js)
+console.log('Tagesverse:', tagesverse(h));
+once('let h = `<div class="card"><h3>JHWH Das Wort</h3>', 'let h = (window.AppTagesvers ? window.AppTagesvers.karte() : \'\') + `<div class="card"><h3>JHWH Das Wort</h3>', 'Karte Vers des Tages');
+once('<div class="btns"><button class="small" data-act="copy" data-copy="${esc(t + ', '<div class="btns"><button class="small" data-app="teilen" data-text="${esc(t)}" data-ref="${esc(BOOKS[src.b-1][1] + \' \' + src.c + \',\' + src.v + (src.v2 > src.v ? \'–\' + src.v2 : \'\'))}">Teilen</button><button class="small" data-act="copy" data-copy="${esc(t + ', 'Teilen im Versfenster');
+once('  await loadNotes();\n  renderChapter();\n', '  await loadNotes();\n  renderChapter();\n  if (window.AppTagesvers) window.AppTagesvers.start();\n', 'Start');
 once('<main>', '<script src="app.js"></script>\n<main>', 'main');
-buildSync({ entryPoints: ['src/notizen.js'], outfile: 'www/app.js', bundle: true, minify: true, format: 'iife', target: 'safari15' });
+buildSync({ entryPoints: ['src/app.js'], outfile: 'www/app.js', bundle: true, minify: true, format: 'iife', target: 'safari15' });
 fs.writeFileSync('www/index.html', h);
 console.log('www/ gebaut:', (h.length / 1e6).toFixed(1), 'MB');

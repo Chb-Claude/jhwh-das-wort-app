@@ -16,7 +16,35 @@
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		7A6E5D4C3B2A190000000010 /* TagesversWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A6E5D4C3B2A190000000001 /* TagesversWidget.swift */; };
+		7A6E5D4C3B2A190000000011 /* TagesversAnsicht.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A6E5D4C3B2A190000000002 /* TagesversAnsicht.swift */; };
+		7A6E5D4C3B2A190000000012 /* tagesverse.json in Resources */ = {isa = PBXBuildFile; fileRef = 7A6E5D4C3B2A190000000004 /* tagesverse.json */; };
+		7A6E5D4C3B2A190000000013 /* TagesversWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A6E5D4C3B2A190000000005 /* TagesversWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7A6E5D4C3B2A190000000020 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A6E5D4C3B2A190000000024;
+			remoteInfo = TagesversWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7A6E5D4C3B2A190000000022 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7A6E5D4C3B2A190000000013 /* TagesversWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -30,6 +58,11 @@
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		7A6E5D4C3B2A190000000001 /* TagesversWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagesversWidget.swift; sourceTree = "<group>"; };
+		7A6E5D4C3B2A190000000002 /* TagesversAnsicht.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagesversAnsicht.swift; sourceTree = "<group>"; };
+		7A6E5D4C3B2A190000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7A6E5D4C3B2A190000000004 /* tagesverse.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = tagesverse.json; sourceTree = "<group>"; };
+		7A6E5D4C3B2A190000000005 /* TagesversWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TagesversWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +74,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A6E5D4C3B2A190000000027 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -49,6 +89,7 @@
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
+				7A6E5D4C3B2A190000000023 /* TagesversWidget */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				7A6E5D4C3B2A190000000005 /* TagesversWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -77,6 +119,17 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		7A6E5D4C3B2A190000000023 /* TagesversWidget */ = {
+			isa = PBXGroup;
+			children = (
+				7A6E5D4C3B2A190000000001 /* TagesversWidget.swift */,
+				7A6E5D4C3B2A190000000002 /* TagesversAnsicht.swift */,
+				7A6E5D4C3B2A190000000004 /* tagesverse.json */,
+				7A6E5D4C3B2A190000000003 /* Info.plist */,
+			);
+			path = TagesversWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -87,10 +140,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				7A6E5D4C3B2A190000000022 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7A6E5D4C3B2A190000000021 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -99,6 +154,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		7A6E5D4C3B2A190000000024 /* TagesversWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A6E5D4C3B2A190000000028 /* Build configuration list for PBXNativeTarget "TagesversWidget" */;
+			buildPhases = (
+				7A6E5D4C3B2A190000000025 /* Sources */,
+				7A6E5D4C3B2A190000000027 /* Frameworks */,
+				7A6E5D4C3B2A190000000026 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TagesversWidget;
+			productName = TagesversWidget;
+			productReference = 7A6E5D4C3B2A190000000005 /* TagesversWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -118,9 +190,10 @@
 			};
 			buildConfigurationList = 504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */;
 			compatibilityVersion = "Xcode 8.0";
-			developmentRegion = en;
+			developmentRegion = de;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				de,
 				en,
 				Base,
 			);
@@ -133,6 +206,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				7A6E5D4C3B2A190000000024 /* TagesversWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -151,6 +225,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A6E5D4C3B2A190000000026 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A6E5D4C3B2A190000000012 /* tagesverse.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -163,7 +245,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A6E5D4C3B2A190000000025 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A6E5D4C3B2A190000000010 /* TagesversWidget.swift in Sources */,
+				7A6E5D4C3B2A190000000011 /* TagesversAnsicht.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7A6E5D4C3B2A190000000021 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7A6E5D4C3B2A190000000024 /* TagesversWidget */;
+			targetProxy = 7A6E5D4C3B2A190000000020 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -338,6 +437,50 @@
 			};
 			name = Release;
 		};
+		7A6E5D4C3B2A190000000029 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = TagesversWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ch.bornchristian.jhwhdaswort.tagesvers;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7A6E5D4C3B2A19000000002A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = TagesversWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ch.bornchristian.jhwhdaswort.tagesvers;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -355,6 +498,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A6E5D4C3B2A190000000028 /* Build configuration list for PBXNativeTarget "TagesversWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A6E5D4C3B2A190000000029 /* Debug */,
+				7A6E5D4C3B2A19000000002A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
