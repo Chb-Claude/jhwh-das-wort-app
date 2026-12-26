@@ -30,3 +30,9 @@ jobs:
           done
       - uses: actions/upload-artifact@v4
         with: { name: bilder, path: bilder }
+      - name: Bilder verkleinert ins Protokoll schreiben
+        run: |
+          for art in iPhone iPad; do
+            sips -Z 1100 -s format jpeg -s formatOptions 60 "bilder/$art.png" --out "$art.jpg" >/dev/null
+            base64 -i "$art.jpg" | tr -d '\n' | fold -w 2000 | sed "s/^/BILD-$art:/"; echo
+          done
