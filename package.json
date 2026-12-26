@@ -1,0 +1,21 @@
+{
+  "name": "jhwh-das-wort-app",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build && cap sync ios"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@fontsource/crimson-pro": "^6.0.0",
+    "@fontsource/noto-serif-hebrew": "^6.0.0",
+    "@fontsource/source-sans-3": "^6.0.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,2 @@
+{ "appId": "ch.bornchristian.jhwhdaswort", "appName": "JHWH Das Wort", "webDir": "www",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" } }

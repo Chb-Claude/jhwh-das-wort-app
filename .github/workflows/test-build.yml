@@ -1,0 +1,32 @@
+name: Testbau iPhone und iPad
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+jobs:
+  bau:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run sync
+      - name: Für den Simulator bauen
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Starten und Bilder aufnehmen
+        run: |
+          mkdir bilder
+          for art in iPhone iPad; do
+            id=$(xcrun simctl list devices available | grep "^ *$art" | head -1 | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"
+            xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/App.app
+            xcrun simctl launch "$id" ch.bornchristian.jhwhdaswort
+            sleep 25
+            xcrun simctl io "$id" screenshot "bilder/$art.png"
+            xcrun simctl shutdown "$id"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: bilder, path: bilder }
