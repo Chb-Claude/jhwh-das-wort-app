@@ -24,3 +24,7 @@ html{-webkit-touch-callout:none}
 .tagesvers .tv-ref{font-weight:700;color:var(--at);margin:0 0 .9rem}
 .tv-er{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
 .tv-er input{font:inherit;font-size:1rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+
+/* Links, die wie Schaltflächen aussehen */
+.btns a.secondary,.btns a.primary{text-decoration:none}
+.btns a.secondary{color:var(--ink)}
