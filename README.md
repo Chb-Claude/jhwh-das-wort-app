@@ -8,6 +8,7 @@
 - `ios/App/TagesversWidget`: das Widget.
 - `design/app-icon.svg`: Vorlage des App-Icons.
 - `docs`: öffentliche Hilfe-Seite und Datenschutzerklärung (GitHub Pages).
+- TestFlight: unter «Actions» den Ablauf «Zu TestFlight hochladen» von Hand starten.
 - Testbau: läuft bei jedem Hochladen unter «Actions», mit Bildern vom Simulator.
 
 Bibeltext: Schlachter 1951, © 1951 Genfer Bibelgesellschaft, CC BY 4.0, Quelle eBible.org.

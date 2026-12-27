@@ -2,7 +2,7 @@ name: Testbau iPhone und iPad
 on:
   workflow_dispatch:
   push:
-    paths-ignore: [docs/**, README.md, design/**]
+    paths-ignore: [.github/workflows/testflight.yml, docs/**, README.md, design/**]
 permissions:
   contents: read
 concurrency: { group: testbau, cancel-in-progress: true }
