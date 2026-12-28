@@ -1,2 +1,10 @@
-{ "appId": "ch.bornchristian.jhwhdaswort", "appName": "JHWH Das Wort", "webDir": "www",
-  "ios": { "contentInset": "never", "preferredContentMode": "mobile" } }
+{
+  "appId": "ch.bornchristian.jhwhdaswort",
+  "appName": "JHWH Das Wort",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#0F2B59"
+  }
+}

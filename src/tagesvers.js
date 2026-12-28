@@ -4,6 +4,7 @@ import { App } from '@capacitor/app';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Share } from '@capacitor/share';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import VERSE from '../ios/App/TagesversWidget/tagesverse.json';
 
 const DATEI = { path: 'einstellungen.json', directory: Directory.Library, encoding: Encoding.UTF8 };
@@ -21,6 +22,24 @@ function karte() {
     <div class="btns"><button class="secondary" data-goto="${v.k.replace(/-/g, ',')}">Im Kapitel lesen</button><button class="secondary" data-app="teilen" data-text="${esc(v.text)}" data-ref="${esc(v.ref)}">Teilen</button></div>
     <div class="tv-er"><button class="toggle ${einst.an ? 'on' : ''}" data-app="erinnerung" aria-pressed="${einst.an}">Tägliche Erinnerung ${einst.an ? 'ein' : 'aus'}</button>${einst.an ? `<label>um <input type="time" id="erZeit" value="${esc(einst.zeit)}"></label>` : ''}</div>
     ${einst.an && !erlaubt ? '<p class="hint">Mitteilungen sind ausgeschaltet. Erlaube sie in den Einstellungen deines Geräts unter «Mitteilungen».</p>' : ''}</div>`;
+}
+
+// Vers des Tages oben auf der Leseseite: nur beim Kapitel, mit dem die App geöffnet wird, bis man ihn schliesst
+const tag = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+let startKapitel = null, startTag = null;
+const kapitel = () => app().kapitel().join('-');
+function oben() {
+  const heute = new Date();
+  if (!startKapitel || startKapitel !== kapitel() || startTag !== tag(heute) || einst.zu === startTag) return '';
+  const v = tagesvers(heute);
+  return `<div class="tv-start"><p class="k">Vers des Tages</p><p class="t">${esc(v.text)}</p><p class="r"><span>${esc(v.ref)}</span><button data-goto="${v.k.replace(/-/g, ',')}">Im Kapitel lesen</button></p><button class="x" data-app="tv-zu" aria-label="Vers des Tages schliessen">×</button></div>`;
+}
+function obenZeigen() {
+  if (startTag === tag(new Date())) return; // heute schon gezeigt
+  startTag = tag(new Date()); startKapitel = kapitel();
+  const reader = document.querySelector('#reader'), alt = reader.querySelector('.tv-start');
+  if (alt) alt.remove();
+  reader.insertAdjacentHTML('afterbegin', oben());
 }
 const neuZeichnen = () => app().infoNeu();
 
@@ -73,18 +92,20 @@ const link = url => { const m = /^jhwhdaswort:\/\/vers\/([\d-]+)$/.exec(url || '
 
 async function auffrischen() {
   try { erlaubt = (await LocalNotifications.checkPermissions()).display === 'granted'; } catch (e) {}
-  neuZeichnen();
+  neuZeichnen(); obenZeigen();
   if (einst.an) await planen(); // immer wieder 60 Tage im Voraus
 }
 window.AppTagesvers = {
-  karte,
+  karte, oben,
   geplant: async () => (await LocalNotifications.getPending()).notifications, // für Tests
   async start() {
     bereit = true;
-    if (wartet) { oeffnen(wartet); wartet = null; }
+    if (Capacitor.isNativePlatform()) StatusBar.setStyle({ style: Style.Dark }).catch(() => {}); // helle Uhrzeit auf Dunkelblau
+    if (wartet) { startTag = tag(new Date()); // vom Widget oder der Mitteilung gekommen: Vers ist schon offen
+      oeffnen(wartet); wartet = null; }
     try {
       const d = JSON.parse((await Filesystem.readFile(DATEI)).data);
-      einst = { an: d.an === true, zeit: /^([01]\d|2[0-3]):[0-5]\d$/.test(d.zeit) ? d.zeit : '07:00' };
+      einst = { zu: typeof d.zu === 'string' ? d.zu : '', an: d.an === true, zeit: /^([01]\d|2[0-3]):[0-5]\d$/.test(d.zeit) ? d.zeit : '07:00' };
     } catch (e) {}
     await auffrischen();
     App.addListener('resume', auffrischen);
@@ -96,6 +117,7 @@ LocalNotifications.addListener('localNotificationActionPerformed', e => oeffnen(
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-app]'); if (!b) return;
   if (b.dataset.app === 'teilen') teilen(b.dataset.text, b.dataset.ref); else if (b.dataset.app === 'erinnerung') umschalten();
+  else if (b.dataset.app === 'tv-zu') { einst.zu = tag(new Date()); document.querySelectorAll('.tv-start').forEach(x => x.remove()); merken(); }
 });
 document.addEventListener('change', async e => {
   if (e.target.id !== 'erZeit' || !e.target.value) return;

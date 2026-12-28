@@ -28,3 +28,23 @@ html{-webkit-touch-callout:none}
 /* Links, die wie Schaltflächen aussehen */
 .btns a.secondary,.btns a.primary{text-decoration:none}
 .btns a.secondary{color:var(--ink)}
+
+/* Aussehen wie das App-Icon: Dunkelblau, Gold und Creme */
+html:root:root:root{--bg:#FBF7EE;--surface:#FFFFFF;--bar:#0F2B59;--ink:#14233B;--muted:#626C7D;--line:#E6DDCA;--at:#94650F;--at-soft:#F7EBCF;--nt:#1B4F96;--nt-soft:#E1EAF6;--auf:#FFFFFF;--auf2:#AFC0DC;--gold:#F0CB7A}
+@media (prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){--bg:#0A162B;--surface:#12223F;--bar:#081226;--ink:#EDE8DB;--muted:#A3AFC4;--line:#22365A;--at:#E6B959;--at-soft:#33301F;--nt:#8DB8EE;--nt-soft:#17325C}}
+html:root:root:root[data-theme="dark"]{--bg:#0A162B;--surface:#12223F;--bar:#081226;--ink:#EDE8DB;--muted:#A3AFC4;--line:#22365A;--at:#E6B959;--at-soft:#33301F;--nt:#8DB8EE;--nt-soft:#17325C}
+.bar{border-bottom-color:transparent!important;color:var(--auf)}
+.bar h2,.bar button,.bar .bookbtn,.bar .ib,#bookLbl{color:var(--auf)!important}
+.bar .ib:disabled{opacity:.4}
+.bar h2,#bookLbl{font-family:"Crimson Pro",Georgia,serif;font-size:1.35rem;font-weight:600}
+.bar .quizbtn,.bar .quizbtn.losbtn{background:transparent!important;border-color:rgba(240,203,122,.65)!important;color:var(--gold)!important}
+.tabs{border-color:transparent!important}
+.tabs button{color:var(--auf2)!important}
+.tabs button.on{color:var(--gold)!important}
+.tv-start{position:relative;margin:1.1rem 0 0;padding:1.05rem 2.9rem 1rem 1.15rem;border-radius:16px;background:#173C78;color:#fff}
+.tv-start .k{font-size:.8rem;font-weight:600;color:#C5D3EA;margin:0 0 .3rem}
+.tv-start .t{font-family:"Crimson Pro",Georgia,serif;font-size:1.28rem;line-height:1.38;margin:0 0 .4rem;color:#fff}
+.tv-start .r{margin:0 -1.7rem 0 0;display:flex;align-items:baseline;justify-content:space-between;font-weight:700;color:#F0CB7A}
+.tv-start .r button{background:none;border:0;padding:.2rem 0;font:inherit;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+.tv-start .x{position:absolute;right:.35rem;top:.35rem;width:44px;height:44px;border:0;background:none;color:#C5D3EA;font-size:1.4rem;line-height:1}
+.sheet .btns .primary{background:#173C78;border-color:#173C78;color:#fff}

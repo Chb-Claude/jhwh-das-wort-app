@@ -42,12 +42,14 @@ once('  $(\'#dataView\').innerHTML = h;', '  h += ' + JSON.stringify(QUELLEN).re
 once('async function loadNotes(){\n', "async function loadNotes(){\n  if (window.AppNotizen){ NOTES = await window.AppNotizen.laden(() => NOTES); lsSet('notes', NOTES); return; }\n", 'loadNotes');
 once("lsSet('notes', NOTES); pushNote(k);\n}", `lsSet('notes', NOTES); if (window.AppNotizen) window.AppNotizen.geaendert(k, NOTES); else pushNote(k);
 }
-window.AppBruecke = { holen:() => NOTES, setzen(n){ NOTES = n; lsSet('notes', NOTES); renderChapter(); if (curTab === 'more') renderMore(); }, toast:(m, ms) => toast(m, ms), setNote, infoNeu:() => renderData(), oeffnen(b, c, v){ closeSheet(); goTo(b, c, v); } };`, 'setNote');
+window.AppBruecke = { holen:() => NOTES, setzen(n){ NOTES = n; lsSet('notes', NOTES); renderChapter(); if (curTab === 'more') renderMore(); }, toast:(m, ms) => toast(m, ms), setNote, kapitel:() => [st.b, st.c], infoNeu:() => renderData(), oeffnen(b, c, v){ closeSheet(); goTo(b, c, v); } };`, 'setNote');
 
 // 4. Vers des Tages, Erinnerung, Teilen (src/tagesvers.js)
 console.log('Tagesverse:', tagesverse(h));
 once('let h = `<div class="card"><h3>JHWH Das Wort</h3>', 'let h = (window.AppTagesvers ? window.AppTagesvers.karte() : \'\') + `<div class="card"><h3>JHWH Das Wort</h3>', 'Karte Vers des Tages');
 once('<div class="btns"><button class="small" data-act="copy" data-copy="${esc(t + ', '<div class="btns"><button class="small" data-app="teilen" data-text="${esc(t)}" data-ref="${esc(BOOKS[src.b-1][1] + \' \' + src.c + \',\' + src.v + (src.v2 > src.v ? \'–\' + src.v2 : \'\'))}">Teilen</button><button class="small" data-act="copy" data-copy="${esc(t + ', 'Teilen im Versfenster');
+once('let h = `<div class="chap-head ${tst(b)}">', 'let h = (window.AppTagesvers ? window.AppTagesvers.oben() : \'\') + `<div class="chap-head ${tst(b)}">', 'Vers des Tages auf der Leseseite');
+{ const n = h.length; h = h.replace(/(<button[^>]*class="quizbtn"[^>]*>)Prüfe dein Wissen(<\/button>)/g, '$1Quiz$2'); if (h.length === n) throw new Error('Quiz-Knopf nicht gefunden'); }
 once('  await loadNotes();\n  renderChapter();\n', '  await loadNotes();\n  renderChapter();\n  if (window.AppTagesvers) window.AppTagesvers.start();\n', 'Start');
 once('<main>', '<script src="app.js"></script>\n<main>', 'main');
 buildSync({ entryPoints: ['src/app.js'], outfile: 'www/app.js', bundle: true, minify: true, format: 'iife', target: 'safari15' });

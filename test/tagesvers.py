@@ -10,6 +10,12 @@ with sync_playwright() as p:
     g.goto('http://localhost:8124/index.html');g.wait_for_timeout(2000)
     heute=g.evaluate("[new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate()]")
     tag=(datetime.date(*heute)-datetime.date(1970,1,1)).days
+    assert g.locator('#reader .tv-start').count()==1;g.screenshot(path='/home/claude/shots/start.png')
+    g.locator('[data-nav="1"]').first.click();g.wait_for_timeout(300);assert g.locator('.tv-start').count()==0
+    g.evaluate("AppBruecke.oeffnen(1,1,0)");g.wait_for_timeout(300);assert g.locator('.tv-start').count()==1
+    g.locator('[data-app=tv-zu]').click();g.wait_for_timeout(400);assert g.locator('.tv-start').count()==0
+    g.reload();g.wait_for_timeout(2000);assert g.locator('.tv-start').count()==0;print('ok: Startkarte zeigen, schliessen, bleibt zu')
+    g.clock.install() if False else None
     g.locator('.tabs button').nth(4).click()
     assert g.locator('.tv-ref').inner_text()==V[tag%len(V)]['ref'];print('ok: Vers',V[tag%len(V)]['ref'])
     g.locator('.tagesvers [data-app=teilen]').click();g.wait_for_timeout(300);print('geteilt:',g.evaluate('geteilt.text'))
