@@ -2,9 +2,6 @@ name: Zu TestFlight hochladen
 # Nur von Hand starten. Zugangsdaten liegen als Secrets im Repo, nie im Code.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [.github/workflows/testflight.yml]
 permissions:
   contents: read
 concurrency: { group: testflight }
@@ -30,10 +27,10 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_TEAM_ID: SF6MUP8A7S
         run: |
           set -euo pipefail
-          for n in ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID; do
+          for n in ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID; do
             [ -n "${!n}" ] || { echo "::error::Secret $n fehlt"; exit 1; }
           done
           schluessel="$RUNNER_TEMP/AuthKey.p8"
